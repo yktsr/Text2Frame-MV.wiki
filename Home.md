@@ -80,6 +80,8 @@
  プラグインパラメータの「位置のデフォルト値」「背景のデフォルト値」の
  値が反映されます。
 
+![./basic_sample.gif](https://raw.githubusercontent.com/wiki/yktsr/Text2Frame-MV/img/basic_sample.gif)
+
 # JP
 * [文法](文法)
 * [動作確認サンプル](動作確認サンプル)
