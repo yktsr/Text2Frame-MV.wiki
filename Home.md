@@ -8,6 +8,8 @@
 
 これによりツクール上でセリフやウインドウの表示方法（表示位置、背景など）の編集をする必要がなくなります。
 
+![text2frame](https://user-images.githubusercontent.com/2325716/45031127-f3f8a680-b088-11e8-9f7a-8188218b8ce9.png)
+
 ***
 
 # JP
