@@ -1,4 +1,7 @@
 # Welcome to the Text2Frame wiki!
+
+**日本語 | [English](Home-en)**
+
 ![introduce_Text2Frame.png](./img/introduce_Text2Frame_MV_MZ.png)
 
 本プラグインはテキストファイル(.txtファイルなど)から「文章の表示」イベントコマンドに簡単に変換するための、RPGツクールMV・MZ用の開発支援プラグインです。
