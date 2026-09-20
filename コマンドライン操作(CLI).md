@@ -25,21 +25,22 @@ npm install -D @yktsr/text2frame-mv
 | `npx t2f-sync` | 双方向の同期 |
 
 GitHub から直接入れることもできます（`npm install -D github:yktsr/Text2Frame-MV`）。
-ただしその場合 `npx` は使えず、`node node_modules/@yktsr/text2frame-mv/t2f-sync.js ...` のように呼びます。
+この場合も同じく `npx frame2text ...`、`npx text2frame ...`、`npx t2f-sync ...` で呼び出せます。
 
 ## 一括取り出し（ゲーム → テキスト）
 
-`data/` を走査して、`text/<言語>/` 以下に[見出し](テキストファイルの書き方#見出しについてversion-230以降)付きで書き出します。
+`data/` を走査して、`text/` 以下に[見出し](テキストファイルの書き方#見出しについてversion-230以降)付きで書き出します。
+出力先は `text/map001_event001_page1.txt` のように、イベントごとのファイル名で決まります。
 
 ```bash
-npx frame2text --mode batch --data-dir data --text-dir text --locale ja
+npx frame2text --mode batch --data-dir data --text-dir text
 ```
 
 既定は**統合(merge)**なので、テキストに書いた内容は残ります。
 白紙から取り直したいときだけ `--strategy overwrite` を付けます。
 
 ```bash
-npx frame2text --mode batch --data-dir data --locale ja --strategy overwrite
+npx frame2text --mode batch --data-dir data --text-dir text --strategy overwrite
 ```
 
 ## 一括反映（テキスト → ゲーム）
@@ -48,15 +49,14 @@ npx frame2text --mode batch --data-dir data --locale ja --strategy overwrite
 どのイベントに反映するかは、各ファイルの見出しだけで決まります。
 
 ```bash
-npx text2frame --mode batch --text-dir text --locale ja
+npx text2frame --mode batch --text-dir text
 ```
 
 こちらも既定は**統合(merge)**です。
 
-- 見出しを持たない `.txt` はスキップされます。
-- `--locale` を省略し、`text/ja` と `text/en` の両方がある場合、同じイベントに全言語が順に反映され、
-  **最後の1つだけが残ります**（警告が出ます）。多言語のプロジェクトでは必ず `--locale` を指定してください。
-- `--watch` を付けると `text` ディレクトリを監視し、保存のたびに自動で反映します。
+- 先頭に見出し（front matter）を持たない `.txt` はスキップされます。
+- 複数の言語版・版違いを並行して扱う場合は、`--text-dir text-ja` と `--text-dir text-en` のように、テキストの置き場所自体を分けてください。`--locale` オプションはありません。
+- `--watch` を付けると `text` ディレクトリを監視し、見出しを持つ `.txt` の保存時に自動で反映します。
 
 ## 双方向同期（t2f-sync）
 
@@ -64,10 +64,10 @@ npx text2frame --mode batch --text-dir text --locale ja
 
 ```bash
 # 一度だけ同期（取り出し → 反映）
-npx t2f-sync --direction both --locale ja
+npx t2f-sync --direction both
 
 # 監視して自動同期
-npx t2f-sync --watch --direction both --locale ja
+npx t2f-sync --watch --direction both
 ```
 
 | オプション | 既定 | 内容 |
@@ -75,9 +75,11 @@ npx t2f-sync --watch --direction both --locale ja
 | `--direction <both\|push\|pull>` | `both` | 同期の方向 |
 | `-t, --text-dir <dir>` | `text` | テキストの置き場所 |
 | `-d, --data-dir <dir>` | `data` | ゲームデータの置き場所 |
-| `-l, --locale <name>` | `ja` | 言語サブフォルダ |
+| `--root <dir>` | 実行時のカレントディレクトリ | プロジェクトの場所。`data/`、`text/`、`.t2f-base` の基準 |
 | `-s, --strategy <merge\|overwrite>` | `merge` | 反映・取り出しのやり方 |
 | `--watch` | - | 監視モード |
+| `--debounce <ms>` | `250` | 監視時に変更をまとめる待ち時間 |
+| `--poll` | - | ネットワーク・WSL 上で監視をポーリング方式にする |
 
 自分が書いたファイルは内容のハッシュで覚えているので、テキスト → ゲーム → テキストの無限ループにはなりません。
 
@@ -86,10 +88,10 @@ npx t2f-sync --watch --direction both --locale ja
 ```bash
 # 1つのイベントを取り出す
 npx frame2text --mode map --input_path data/Map001.json \
-  --output_path text/ja/map001_event001_page1.txt --event_id 1 --page_id 1
+  --output_path text/map001_event001_page1.txt --event_id 1 --page_id 1
 
 # 1つのイベントへ反映する
-npx text2frame --mode map --text_path text/ja/map001_event001_page1.txt \
+npx text2frame --mode map --text_path text/map001_event001_page1.txt \
   --output_path data/Map001.json --event_id 1 --page_id 1
 ```
 
