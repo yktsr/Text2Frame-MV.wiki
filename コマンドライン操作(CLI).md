@@ -96,14 +96,14 @@ npx frame2text --mode common --input_path data/CommonEvents.json --output_path t
 ### 取り出しのバッチ処理
 ゲーム中にあるすべてのイベントを指定したフォルダに取り出すための具体例を以下に示します。
 
-例7: textフォルダに統合モードで取り出す。（dataフォルダを `--data-dir`オプションで指定します。）
+例7: textフォルダに統合モードで会話があるイベントだけ取り出す。（dataフォルダを `--data-dir`オプションで指定します。）
 ```bash
-npx frame2text --mode batch --data-dir data --text-dir text --strategy merge
+npx frame2text --mode batch --data-dir data --text-dir text --strategy merge --scope conversation
 ```
 
-例8: textフォルダに上書きモードで取り出す。（dataフォルダを `--data-dir`オプションで指定します。）
+例8: textフォルダに上書きモードで見出し情報付きテキストがあるイベントだけ取り出す。（dataフォルダを `--data-dir`オプションで指定します。）
 ```bash
-npx frame2text --mode batch --data-dir data --text-dir text --strategy overwrite
+npx frame2text --mode batch --data-dir data --text-dir text --strategy overwrite --scope custom
 ```
 
 ## `t2f-sync`の具体的な実行例
