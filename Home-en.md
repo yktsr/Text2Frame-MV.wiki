@@ -23,7 +23,7 @@ Since Version 2.3.0, combining it with the reverse conversion plugin Frame2Text 
 
 > The English pages describe Version 2.2.4. The Version 2.3.0 features
 > (batch commands, merge, conflict resolution, the VS Code extension and the CLI)
-> are documented in Japanese only for now — see [Home](Home).
+> are also documented below.
 
 * [How to Execute](How-to-Execute-en)
 * [How to Write Text Files](How-to-Write-Text-Files-en)
@@ -34,8 +34,11 @@ Since Version 2.3.0, combining it with the reverse conversion plugin Frame2Text 
 * [Plugin Options](Plugin-Options-en)
 * [Reverse Conversion Plugin Frame2Text](Frame2Text-en)
 
-## Version 2.3.0 (Japanese only)
-* [テキストとゲームの双方向ワークフロー](テキストとゲームの双方向ワークフロー) — Bidirectional workflow
-* [変更の統合と衝突の解消](変更の統合と衝突の解消) — Merging changes and resolving conflicts
-* [Visual Studio Code 拡張](VisualStudioCode拡張) — VS Code extension
-* [コマンドライン操作(CLI)](コマンドライン操作(CLI)) — Command line
+## Version 2.3.0
+* [Specifying the Import Destination in Text](Specifying-Import-Destinations-en)
+* [Batch Import from a Folder](Batch-Import-from-Folder-en)
+* [Seamless Bidirectional Synchronization](Seamless-Bidirectional-Sync-en)
+* [Apply Strategy Options](Apply-Strategy-Options-en)
+* [Merge Mode](Merge-Mode-en)
+* [Visual Studio Code Extension](VS-Code-Extension-en)
+* [Command-Line Interface (CLI)](Command-Line-Interface-en)

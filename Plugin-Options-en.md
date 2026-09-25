@@ -1,6 +1,6 @@
 # Plugin Options
 
-**[日本語](プラグインオプション) | English**
+**[日本語](プラグインパラメータについて) | English**
 
 By changing the parameters provided in the plugin, you can modify the default behavior during import.
 

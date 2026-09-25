@@ -1,6 +1,6 @@
 # コマンドライン操作(CLI)
 
-**日本語**（このページは日本語のみです / Japanese only）
+**日本語 | [English](Command-Line-Interface-en)**
 
 プラグインコマンドやVisual Studio Code のプラグイン以外にも、npmパッケージによるコマンドライン操作も提供しています。これにより、より自由度高くText2FrameおよびFrame2Textをお使いいただけます。
 

@@ -1,6 +1,6 @@
 # Visual Studio Code 拡張
 
-**日本語**（このページは日本語のみです / Japanese only）
+**日本語 | [English](VS-Code-Extension-en)**
 
 プラグインコマンドを作らなくても、テキストエディタ [Visual Studio Code](https://code.visualstudio.com) の上から
 ボタンひとつで反映・取り出しができます。

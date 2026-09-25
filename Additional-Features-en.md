@@ -1,6 +1,6 @@
 # Additional Features (Incorporating Other Event Commands)
 
-**[日本語](追加機能(その他イベントコマンドの組み込み)) | English**
+**[日本語](その他イベントコマンドの組み込み) | English**
 
 In addition to messages, you can also incorporate event commands using specified notations.
 For example:
@@ -177,7 +177,7 @@ Variables can be referenced in multiple ways:
 For comprehensive documentation on each command's syntax, parameters, and examples, please refer to:
 
 1. **[Operation Check Text](Operation-Check-Text-en)** - Contains working examples of all 104+ event commands
-2. **Japanese Documentation** - The complete [追加機能(その他イベントコマンドの組み込み)](追加機能(その他イベントコマンドの組み込み)) page contains extensive details for each command
+2. **Japanese Documentation** - The complete [その他イベントコマンドの組み込み](その他イベントコマンドの組み込み) page contains extensive details for each command
 
 ## Quick Reference Examples
 

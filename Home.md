@@ -34,7 +34,7 @@
 * [双方向シームレス同期](双方向シームレス同期)
 
 ## プラグインコマンド以外の使い方
-* [Visual Studio Codeのプラグイン](Visual-Studio-Codeのプラグイン)
+* [Visual Studio Codeのプラグイン](VisualStudioCode拡張)
 * [コマンドライン操作(CLI)](コマンドライン操作(CLI))
 
 
