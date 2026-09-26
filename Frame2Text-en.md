@@ -97,3 +97,71 @@ EXPORT_CE_TO_MESSAGE text message.txt 3
 ## Precautions
 - The plugin author cannot respond to the restoration of corrupted projects under any circumstances, so please be careful.
 - Text file character encoding only supports UTF-8.
+
+## Batch Export to a Folder
+
+The exports described above target a single text file. Frame2Text can also export the events in a game to a specified folder. By default, it exports only events that contain conversations; use **Export Scope** to change the selection.
+
+If no header-bearing text file for an export target exists in the folder, Frame2Text automatically creates one using its naming convention. Regular-event filenames include the map hierarchy, map name, event name, and IDs. Common-event filenames include the common event ID and name.
+
+If a header-bearing text file that identifies the same destination as an export target already exists, Frame2Text uses that existing file as the output destination. With `overwrite`, it replaces the file contents; with `merge`, it merges them with the existing contents. It does not create a new file in this case.
+
+### Export Scope
+
+Batch export provides the following four scopes. In RPG Maker MV, set the default with the **Batch Export Scope** plugin parameter, or override it with a plugin-command argument. In RPG Maker MZ, set it with the plugin-command argument.
+
+- Conversations only / `conversation`
+
+  Exports events that contain at least one of **Show Text**, **Show Choices**, or **Show Scrolling Text**. This is the default.
+
+- Header-bearing text files only / `custom`
+
+  Exports only map events and common events that are described by header-bearing text files in the destination folder. No new text files are created.
+
+- Non-empty events only / `nonempty`
+
+  Exports events that contain at least one command.
+
+- All / `all`
+
+  Exports every event, regardless of its contents.
+
+Even if a header-bearing text file already exists, its event's text file is not updated when that event does not satisfy the selected export scope.
+
+### RPG Maker MZ
+
+Choose the **Batch Export to Folder** plugin command and set its arguments as shown in the dialog.
+
+### RPG Maker MV
+
+Create one of the following plugin commands, then run it during test play or an event test:
+
+```
+BATCH_EXPORT_MESSAGES_TO_FOLDER
+```
+
+```
+フォルダへ一括取り出し
+```
+
+The destination folder and export strategy default to the same plugin parameters as a single-file export. You can override them with arguments.
+
+Example 1: Export only events with conversations to the `text` folder using merge mode.
+
+```
+BATCH_EXPORT_MESSAGES_TO_FOLDER text merge conversation
+```
+
+```
+フォルダへ一括取り出し text 統合 会話があるものだけ
+```
+
+Example 2: Overwrite only events with existing header-bearing text files in the `text` folder.
+
+```
+BATCH_EXPORT_MESSAGES_TO_FOLDER text overwrite custom
+```
+
+```
+フォルダへ一括取り出し text overwrite 見出し情報付きテキストだけ
+```
