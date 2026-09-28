@@ -38,8 +38,8 @@ CLIでは、プラグインコマンド版の主な操作を実行できます�
 
 `npx text2frame` は、テキストをゲームのイベントデータへ反映するコマンドです。最初に `--mode` で処理の種類を指定します。
 
-- マップイベントを1つだけ反映するときは `--mode map` を指定します。読み込むテキストは `--text_path`、書き込み先のマップJSONは `--output_path`、対象のイベントとページは `--event_id` と `--page_id` で指定します。
-- コモンイベントを1つだけ反映するときは `--mode common` を指定します。`--text_path` と `--output_path` に加えて、対象のコモンイベントを `--common_event_id` で指定します。
+- マップイベントを1つだけ反映するときは `--mode map` を指定します。読み込むテキストは `--text-file`、書き込み先のマップJSONは `--output_path`、対象のイベントとページは `--event_id` と `--page_id` で指定します。
+- コモンイベントを1つだけ反映するときは `--mode common` を指定します。`--text-file` と `--output_path` に加えて、対象のコモンイベントを `--common_event_id` で指定します。
 - 見出し情報付きテキストをまとめて反映するときは `--mode batch` を指定します。対象フォルダは `--text-dir` で指定します。各テキストの見出しが取り込み先を決めるため、イベントIDなどをコマンドへ個別に書く必要はありません。
 
 `--strategy` には `merge`（統合）または `overwrite`（上書き）を指定できます。省略した場合は `merge` です。単体処理で末尾に追記(add)したい場合だけは、互換用の `--overwrite add` を指定します。一括処理ではaddは指定できません。
@@ -49,11 +49,11 @@ CLIでは、プラグインコマンド版の主な操作を実行できます�
 
 例1: text/message.txtをマップIDが1, イベントIDが2, ページIDが3へ統合モードで取り込む
 ```bash
-npx text2frame --mode map --text_path text/message.txt --output_path data/Map001.json --event_id 2 --page_id 3 --strategy merge
+npx text2frame --mode map --text-file text/message.txt --output_path data/Map001.json --event_id 2 --page_id 3 --strategy merge
 ```
 例2: text/message.txtをIDが3のコモンイベントに上書きして取り込む。
 ```bash
-npx text2frame --mode common --text_path text/message.txt --output_path data/CommonEvents.json --common_event_id 3 --strategy overwrite
+npx text2frame --mode common --text-file text/message.txt --output_path data/CommonEvents.json --common_event_id 3 --strategy overwrite
 ```
 
 ### 取り込みのバッチ処理
@@ -108,9 +108,9 @@ npx frame2text --mode batch --data-dir data --text-dir text --strategy overwrite
 
 ## `t2f-sync`の具体的な実行例
 
-テキストとイベントの変更を継続的に監視し、両方向に同期するモード（双方向シームレス同期）の開始方法の具体例を以下に示します。`--watch`オプションが必要なことがポイントです。同期を終了したいときは、実行中のターミナルで `Ctrl+C` を押してください。
+テキストとイベントの変更を継続的に監視し、両方向に同期するモード（双方向シームレス同期）の開始方法の具体例を以下に示します。継続同期には `start` サブコマンドを指定します。同期を終了したいときは、実行中のターミナルで `Ctrl+C` を押してください。
 
-`npx t2f-sync` は、テキストとゲームの両方をまとめて扱う同期用コマンドです。監視を続ける場合は `--watch` を指定します。`--watch` を付けない場合は、指定した方向へ1回だけ同期して終了します。
+`npx t2f-sync` は、テキストとゲームの両方をまとめて扱う同期用コマンドです。`start` は最初に1回同期したあと監視を続け、`once` は指定した方向へ1回だけ同期して終了します。
 
 - `--direction` は同期する向きを指定します。`both` は双方向、`push` はテキストからゲームへの反映だけ、`pull` はゲームからテキストへの取り出しだけです。省略した場合は `both` です。
 - `--text-dir` は同期するテキストフォルダ、`--data-dir` はゲームデータのフォルダを指定します。省略した場合はそれぞれ `text` と `data` です。
@@ -118,10 +118,10 @@ npx frame2text --mode batch --data-dir data --text-dir text --strategy overwrite
 
 例9: textフォルダ内のテキストを監視し、テキストかイベントが修正されると統合モードで両者に反映される
 ```bash
-npx t2f-sync --watch --direction both --text-dir text --strategy merge
+npx t2f-sync start --direction both --text-dir text --strategy merge
 ```
 
 例10: textフォルダ内のテキストを監視し、テキストが修正されると、上書きモードでイベントに書き込まれる
 ```bash
-npx t2f-sync --watch --direction push --text-dir text --strategy overwrite
+npx t2f-sync start --direction push --text-dir text --strategy overwrite
 ```

@@ -32,8 +32,8 @@ Unless noted otherwise, run the commands below from the project root (the direct
 
 `npx text2frame` applies text to event data. Choose a processing type with `--mode`:
 
-- `map`: apply one text file to one map event. Specify `--text_path`, `--output_path`, `--event_id`, and `--page_id`.
-- `common`: apply one text file to one common event. In addition to `--text_path` and `--output_path`, specify `--common_event_id`.
+- `map`: apply one text file to one map event. Specify `--text-file`, `--output_path`, `--event_id`, and `--page_id`.
+- `common`: apply one text file to one common event. In addition to `--text-file` and `--output_path`, specify `--common_event_id`.
 - `batch`: apply every text file with header information. Specify its directory with `--text-dir`; each header determines its destination.
 
 Set `--strategy` to `merge` or `overwrite`; the default is `merge`. For a single-file operation only, use the legacy-compatible `--overwrite add` to append at the end. Batch processing cannot use `add`.
@@ -45,13 +45,13 @@ For map ID 1, the map JSON file is `data/Map001.json`.
 Example 1: apply `text/message.txt` to map 1, event 2, page 3 using merge mode.
 
 ```bash
-npx text2frame --mode map --text_path text/message.txt --output_path data/Map001.json --event_id 2 --page_id 3 --strategy merge
+npx text2frame --mode map --text-file text/message.txt --output_path data/Map001.json --event_id 2 --page_id 3 --strategy merge
 ```
 
 Example 2: overwrite common event 3 with `text/message.txt`.
 
 ```bash
-npx text2frame --mode common --text_path text/message.txt --output_path data/CommonEvents.json --common_event_id 3 --strategy overwrite
+npx text2frame --mode common --text-file text/message.txt --output_path data/CommonEvents.json --common_event_id 3 --strategy overwrite
 ```
 
 ### Batch apply
@@ -108,7 +108,7 @@ npx frame2text --mode batch --data-dir data --text-dir text --strategy overwrite
 
 ## `npx t2f-sync` examples
 
-This mode continually watches text and event changes and synchronizes in both directions. Add `--watch` to keep it running; press `Ctrl+C` in the active terminal to stop it. Without `--watch`, it synchronizes once in the selected direction and exits.
+This mode continually watches text and event changes and synchronizes in both directions. Use the `start` subcommand to keep it running; press `Ctrl+C` in the active terminal to stop it. Use `once` to synchronize in the selected direction once and exit.
 
 - `--direction`: `both` for both directions, `push` for text to game only, or `pull` for game to text only. The default is `both`.
 - `--text-dir` and `--data-dir`: text and game-data directories, defaulting to `text` and `data`.
@@ -117,11 +117,11 @@ This mode continually watches text and event changes and synchronizes in both di
 Example 9: watch `text` and merge changes in either text or events in both directions.
 
 ```bash
-npx t2f-sync --watch --direction both --text-dir text --strategy merge
+npx t2f-sync start --direction both --text-dir text --strategy merge
 ```
 
 Example 10: watch `text` and overwrite game events whenever text changes.
 
 ```bash
-npx t2f-sync --watch --direction push --text-dir text --strategy overwrite
+npx t2f-sync start --direction push --text-dir text --strategy overwrite
 ```
