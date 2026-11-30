@@ -125,3 +125,27 @@ Example 10: watch `text` and overwrite game events whenever text changes.
 ```bash
 npx t2f-sync start --direction push --text-dir text --strategy overwrite
 ```
+
+## Message window settings from the RPG Maker plugin
+
+`text2frame`, `frame2text`, and `t2f-sync` can all specify defaults for message window backgrounds and positions. In RPG Maker, these are configured as plugin parameters for Text2Frame.js.
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `--background` | `Window`, `Dim`, `Transparent` | The plugin parameter when `js/plugins/Text2Frame.js` is installed; otherwise `Window` |
+| `--window-position` | `Top`, `Middle`, `Bottom` | The plugin parameter when `js/plugins/Text2Frame.js` is installed; otherwise `Bottom` |
+
+For all three commands, explicitly specified options take precedence. Omitted options are read from the Text2Frame plugin parameters in the project's `js/plugins.js`; if they cannot be read, the defaults above are used. To read the game settings, Text2Frame must be enabled in the plugin manager, `js/plugins/Text2Frame.js` must exist, and all three settings for background, position, and comment character must be present. The project root is normally the current directory; use `--root` to specify another one.
+
+For example, export with transparent backgrounds and top positions as defaults, then apply with the same settings:
+
+```bash
+npx frame2text --mode batch --background Transparent --window-position Top
+npx text2frame --mode batch --background Transparent --window-position Top
+```
+
+With `t2f-sync`, the same options apply when both exporting and applying:
+
+```bash
+npx t2f-sync start --background Transparent --window-position Top
+```

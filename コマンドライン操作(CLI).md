@@ -125,3 +125,27 @@ npx t2f-sync start --direction both --text-dir text --strategy merge
 ```bash
 npx t2f-sync start --direction push --text-dir text --strategy overwrite
 ```
+
+## ツクール版のプラグインパラメータにあった会話ウィンドウの設定
+
+`text2frame`、`frame2text`、`t2f-sync` のいずれも、会話ウィンドウの背景と表示位置のデフォルト値を指定できます。これらは、ツクール版ではText2Frame.jsのプラグインパラメータとして設定できるものです。
+
+| オプション | 指定できる値 | デフォルト |
+| --- | --- | --- |
+| `--background` | `Window`（ウインドウ）、`Dim`（暗くする）、`Transparent`（透明） | `js/plugins/Text2Frame.js`があるならその設定（プラグインパラメータ）を参照する。ないなら`Window` |
+| `--window-position` | `Top`（上）、`Middle`（中）、`Bottom`（下） | `js/plugins/Text2Frame.js`があるならその設定（プラグインパラメータ）を参照する。ないなら`Bottom` |
+
+3コマンドとも、明示したオプションが最優先です。省略した項目は、対象プロジェクトの `js/plugins.js` にあるText2Frameのプラグインパラメータから読みます。読み取れない場合は上記のデフォルトを使います。ゲームの設定を読むには、Text2Frameがプラグイン管理で有効になっており、`js/plugins/Text2Frame.js` が存在し、背景・位置・コメントアウト記号の3つの設定が揃っている必要があります。プロジェクトルートは通常カレントディレクトリですが、`--root` でも指定できます。
+
+例えば、背景を透明、位置を上として取り出し、同じ設定でゲームに戻す場合は次のようにします。
+
+```bash
+npx frame2text --mode batch --background Transparent --window-position Top
+npx text2frame --mode batch --background Transparent --window-position Top
+```
+
+`t2f-sync` では同じオプションが取り出しと反映の両方に使われます。
+
+```bash
+npx t2f-sync start --background Transparent --window-position Top
+```
